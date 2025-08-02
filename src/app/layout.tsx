@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import Navbar from "./components/navbar";
+import Footer from "./components/footer";
+import Live2DModel from "./components/Live2DModel";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Lama Dev E-Commerce Application",
-  description: "A complete e-commerce application with Next.js and Wix",
+  title: "Rồng Thần Đại Chiến",
+  description: "Game nhập vai mới nhất và hot nhất cốt truyện 7 viên ngọc rồng",
 };
 
 export default function RootLayout({
@@ -16,7 +19,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <head>
+        <script src="https://cdn.jsdelivr.net/gh/stevenjoezhang/live2d-widget@latest/autoload.js"></script>
+        <link rel="icon" type="image/png" href="/Icon.png" />
+      </head>
+      <body className="bg-[#b3afaf] max-w-[900px] mx-auto ">
+        {children}
+        <Live2DModel />
+        <Footer />
+      </body>
     </html>
   );
 }
